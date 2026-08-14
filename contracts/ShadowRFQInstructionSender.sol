@@ -44,6 +44,8 @@ contract ShadowRFQInstructionSender {
     constructor(ITeeExtensionRegistry teeExtensionRegistry, ITeeMachineRegistry teeMachineRegistry) {
         require(address(teeExtensionRegistry) != address(0), "zero extension registry");
         require(address(teeMachineRegistry) != address(0), "zero machine registry");
+        require(address(teeExtensionRegistry).code.length > 0, "extension registry has no code");
+        require(address(teeMachineRegistry).code.length > 0, "machine registry has no code");
         TEE_EXTENSION_REGISTRY = teeExtensionRegistry;
         TEE_MACHINE_REGISTRY = teeMachineRegistry;
     }

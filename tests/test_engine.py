@@ -5,6 +5,7 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "demo"))
 import unittest
 from engine import ShadowRFQEngine, RFQError
 
+
 class EngineTests(unittest.TestCase):
     def setUp(self):
         self.e = ShadowRFQEngine()
@@ -21,6 +22,7 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(state["quote_count"], 2)
         self.assertNotIn("winning_price", state)
         self.assertNotIn("winner", state)
+        self.assertNotIn("providers", state)
         self.assertTrue(a["commitment"].startswith("0x"))
         self.assertNotEqual(a["commitment"], b["commitment"])
 
@@ -50,6 +52,36 @@ class EngineTests(unittest.TestCase):
     def test_non_requester_cannot_close(self):
         with self.assertRaises(RFQError):
             self.e.close_rfq(rfq_id="rfq-001", caller="0xATTACKER", now=2001)
+
+    def test_quote_after_deadline_rejected(self):
+        with self.assertRaises(RFQError):
+            self.e.submit_quote(rfq_id="rfq-001", provider="0xLP1", price="2.15", now=2001)
+
+    def test_cannot_close_early_by_default(self):
+        self.e.submit_quote(rfq_id="rfq-001", provider="0xLP1", price="2.15", now=1100)
+        with self.assertRaises(RFQError):
+            self.e.close_rfq(rfq_id="rfq-001", caller="0xBUYER", now=1500)
+
+    def test_no_quotes_closes_safely(self):
+        out = self.e.close_rfq(rfq_id="rfq-001", caller="0xBUYER", now=2001)
+        self.assertEqual(out["status"], "CLOSED_NO_QUOTES")
+        self.assertEqual(out["quote_count"], 0)
+        self.assertNotIn("winner", out)
+
+    def test_earliest_quote_wins_equal_buy_price(self):
+        self.e.submit_quote(rfq_id="rfq-001", provider="0xLPA", price="2.10", now=1100)
+        self.e.submit_quote(rfq_id="rfq-001", provider="0xLPB", price="2.10", now=1200)
+        out = self.e.close_rfq(rfq_id="rfq-001", caller="0xBUYER", now=2001)
+        self.assertEqual(out["winner"], "0xLPA")
+
+    def test_invalid_amount_and_price_rejected(self):
+        e = ShadowRFQEngine()
+        with self.assertRaises(RFQError):
+            e.create_rfq(rfq_id="bad", requester="0xA", base_asset="FXRP", quote_asset="USDT0",
+                         amount="0", deadline=2000, requester_buys=True, now=1000)
+        with self.assertRaises(RFQError):
+            self.e.submit_quote(rfq_id="rfq-001", provider="0xLP1", price="NaN", now=1100)
+
 
 if __name__ == "__main__":
     unittest.main()

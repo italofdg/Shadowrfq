@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ShadowRFQ — Private FXRP Price Discovery</title>
+<style>
+:root{--bg:#0b0b0f;--panel:#15151c;--muted:#9292a2;--text:#f5f5f7;--line:#2a2a35;--accent:#ff5a5f;--ok:#57d38c}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top,#20141a 0,#0b0b0f 45%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:42px 22px 70px}.top{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:45px}.brand{font-weight:800;letter-spacing:-.04em;font-size:23px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}.card{background:linear-gradient(180deg,rgba(24,24,32,.95),rgba(14,14,19,.95));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 20px 70px rgba(0,0,0,.25)}h1{font-size:52px;line-height:.98;letter-spacing:-.055em;margin:5px 0 20px;max-width:720px}.sub{font-size:18px;line-height:1.55;color:#b9b9c6;max-width:700px}.accent{color:#ff7c80}.metric{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:15px 0}.metric:last-child{border:0}.label{color:var(--muted);font-size:13px}.value{font-weight:700}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.step b{display:block;margin-bottom:7px}.step p{color:var(--muted);font-size:13px;line-height:1.45;margin:0}.demo{margin-top:24px}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{background:#0f0f15;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px}.field span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field b{font-size:14px}.quotes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.quote{border:1px solid var(--line);background:#101016;border-radius:14px;padding:15px}.hidden{filter:blur(6px);user-select:none}.btn{margin-top:16px;width:100%;background:#f4f4f5;color:#0c0c10;border:0;border-radius:14px;padding:14px;font-weight:800;cursor:pointer}.btn:hover{opacity:.92}.result{margin-top:15px;padding:15px;border:1px solid #245f3e;background:#102019;border-radius:14px;display:none}.result.show{display:block}.ok{color:var(--ok)}.footer{margin-top:30px;color:var(--muted);font-size:12px;text-align:center}@media(max-width:780px){.hero,.row,.grid,.quotes{grid-template-columns:1fr}h1{font-size:42px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">Shadow<span class="accent">RFQ</span></div><div class="pill">Flare Summer Signal 2026 · Prototype</div></div>
+  <section class="hero">
+    <div class="card">
+      <div class="pill" style="display:inline-block">Flare Confidential Compute × FXRP</div>
+      <h1>Price discovery without broadcasting your intent.</h1>
+      <p class="sub">A sealed RFQ market for large FXRP trades. Liquidity providers compete privately inside a TEE. The market sees the request. Nobody sees competing prices until the winner is selected.</p>
+      <div class="grid">
+        <div class="step"><b>1 · Request</b><p>Publish pair, amount and deadline on Flare.</p></div>
+        <div class="step"><b>2 · Quote privately</b><p>LP prices are routed into confidential compute.</p></div>
+        <div class="step"><b>3 · Reveal minimum</b><p>Only winner, price and commitment are revealed.</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="metric"><span class="label">Pair</span><span class="value">FXRP / USDT0</span></div>
+      <div class="metric"><span class="label">Side</span><span class="value">BUY</span></div>
+      <div class="metric"><span class="label">Size</span><span class="value">10,000 FXRP</span></div>
+      <div class="metric"><span class="label">Quote privacy</span><span class="value ok">TEE sealed</span></div>
+      <div class="metric"><span class="label">Settlement</span><span class="value">Flare roadmap</span></div>
+    </div>
+  </section>
+
+  <section class="card demo">
+    <div class="row">
+      <div>
+        <div class="label">LIVE RFQ</div>
+        <div class="field"><span>Requester</span><b>0x71A…91F</b></div>
+        <div class="field"><span>RFQ ID</span><b>FXRP-2026-0814</b></div>
+        <div class="field"><span>Public information</span><b>2 private quotes received</b></div>
+      </div>
+      <div>
+        <div class="label">CONFIDENTIAL QUOTES</div>
+        <div class="quotes">
+          <div class="quote"><span class="label">LP Alpha</span><div class="hidden">2.1540 USDT0</div></div>
+          <div class="quote"><span class="label">LP Delta</span><div class="hidden">2.1090 USDT0</div></div>
+        </div>
+        <button class="btn" id="close">Close RFQ & reveal winner</button>
+        <div class="result" id="result"><div class="label">TEE CLEARING RESULT</div><b class="ok">LP Delta wins · 2.1090 USDT0</b><br><span class="label">Losing quote remains confidential · commitment 0x9d7…2af</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="card demo"><div class="label">JUDGE QUICKSTART</div><p class="sub" style="font-size:15px">The repository includes the FCC InstructionSender, dependency-free confidential clearing engine, automated tests, threat model and deployment roadmap. Run <code>python -m unittest discover -s tests -v</code> to validate the core semantics.</p></section>
+  <div class="footer">Reference UI for hackathon demonstration. Production settlement requires Coston2 FCC deployment and result verification.</div>
+</div>
+<script>document.getElementById('close').onclick=()=>document.getElementById('result').classList.add('show')</script>
+</body>
+</html>

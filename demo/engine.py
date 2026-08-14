@@ -60,8 +60,8 @@ class ShadowRFQEngine:
             parsed = Decimal(value)
         except (InvalidOperation, TypeError) as exc:
             raise RFQError(f"{field} must be a valid decimal") from exc
-        if parsed <= 0:
-            raise RFQError(f"{field} must be positive")
+        if not parsed.is_finite() or parsed <= 0:
+            raise RFQError(f"{field} must be a positive finite decimal")
         return parsed
 
     @staticmethod
