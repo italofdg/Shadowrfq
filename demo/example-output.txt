@@ -1,0 +1,14 @@
+CREATE
+{'rfq_id': 'FXRP-2026-0814', 'requester': '0xBuyer', 'pair': 'FXRP/USDT0', 'amount': '10000', 'deadline': 1800000060, 'requester_side': 'BUY', 'status': 'OPEN', 'quote_count': 0}
+
+QUOTE #1
+{'rfq_id': 'FXRP-2026-0814', 'accepted': True, 'quote_count': 1, 'commitment': '0x081242dc12010775bf749170fa12bc0d480c56bb1d95cb74368011a0ee7c69de'}
+
+QUOTE #2
+{'rfq_id': 'FXRP-2026-0814', 'accepted': True, 'quote_count': 2, 'commitment': '0x933215052688783553ccb02438b5f87bbb17adc293953ed8f406dd505e95a765'}
+
+PUBLIC BEFORE CLOSE
+{'rfq_id': 'FXRP-2026-0814', 'requester': '0xBuyer', 'pair': 'FXRP/USDT0', 'amount': '10000', 'deadline': 1800000060, 'requester_side': 'BUY', 'status': 'OPEN', 'quote_count': 2}
+
+CLOSE
+{'rfq_id': 'FXRP-2026-0814', 'requester': '0xBuyer', 'pair': 'FXRP/USDT0', 'amount': '10000', 'deadline': 1800000060, 'requester_side': 'BUY', 'status': 'CLOSED', 'quote_count': 2, 'winner': '0xLPDelta', 'winning_price': '2.109', 'winning_commitment': '0x933215052688783553ccb02438b5f87bbb17adc293953ed8f406dd505e95a765'}
